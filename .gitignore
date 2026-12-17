@@ -1,0 +1,4 @@
+.venv/
+*.pdf
+*.npy
+__pycache__/
