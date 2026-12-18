@@ -38,7 +38,9 @@ def load_kb():
             np.save(cache, vectors)
         chunks += file_chunks
         all_vectors.append(vectors)
-    return chunks, np.vstack(all_vectors)
+        vectors = np.vstack(all_vectors)
+    keep = [i for i, c in enumerate(chunks) if len(c[2].split()) >= 10]
+    return [chunks[i] for i in keep], vectors[keep]
 
 if __name__ == "__main__":
     chunks, vectors = load_kb()
